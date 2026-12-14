@@ -7,7 +7,7 @@
 main() {
   set -euo pipefail
   local url="https://boardreader.sanchitthareja.dev/BoardReader-1.0.0.dmg"
-  local sha="c21baef1022220296108e98d4ba478eabf4930a02ba9fb031e18fb63401ee7a8"
+  local sha="78dceb433404ae64272dd52e16aa4fcb9bfe9e17e7697853f6705594a44932fe"
   local min_major="11"
   local dest="${BOARDREADER_DEST:-/Applications}"
 
