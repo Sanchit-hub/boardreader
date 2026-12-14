@@ -61,6 +61,9 @@
   .cmdbox { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; background: var(--soft);
             border-radius: 10px; padding: 9px 9px 9px 16px; text-align: left; }
   .cmdbox code { white-space: nowrap; overflow-x: auto; }
+  .cmdrow { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; }
+  .cmdlabel { width: 76px; text-align: right; font-size: 13px; color: var(--muted); flex: none; }
+  @media (max-width: 640px) { .cmdrow { flex-direction: column; gap: 6px; } .cmdlabel { width: auto; text-align: center; } }
   .cmdbox button { font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: var(--accent); background: none;
                    border: 1px solid var(--line); border-radius: 7px; padding: 4px 10px; cursor: pointer; flex: none; }
   .cmdbox button:hover { border-color: var(--accent); }
@@ -78,8 +81,9 @@
   <a class="download" href="BoardReader-1.0.0.dmg">Download for Mac</a>
   <p class="meta">Version 1.0.0 &middot; 17 MB &middot; macOS 11 or later &middot; Apple silicon (M1 or later)</p>
   <div class="cmd">
-    <p class="muted">Or install with one command in Terminal:</p>
-    <div class="cmdbox"><code id="cmd">curl -fsSL https://boardreader.sanchitthareja.dev/install.sh | bash</code><button type="button" id="copy">Copy</button></div>
+    <p class="muted">Or install from Terminal, with no security prompt:</p>
+    <div class="cmdrow"><span class="cmdlabel">Terminal</span><div class="cmdbox"><code>curl -fsSL https://boardreader.sanchitthareja.dev/install.sh | bash</code><button type="button" class="copy">Copy</button></div></div>
+    <div class="cmdrow"><span class="cmdlabel">Homebrew</span><div class="cmdbox"><code>brew install sanchit-hub/tap/boardreader</code><button type="button" class="copy">Copy</button></div></div>
   </div>
 </header>
 
@@ -147,11 +151,13 @@
 
 </main>
 <script>
-  document.getElementById("copy").addEventListener("click", function () {
-    var b = this;
-    navigator.clipboard.writeText(document.getElementById("cmd").textContent).then(function () {
-      b.textContent = "Copied";
-      setTimeout(function () { b.textContent = "Copy"; }, 1500);
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.parentNode.querySelector("code").textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = "Copied";
+        setTimeout(function () { b.textContent = "Copy"; }, 1500);
+      });
     });
   });
 </script>
