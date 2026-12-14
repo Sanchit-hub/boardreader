@@ -61,7 +61,8 @@
   .cmdbox { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; background: var(--soft);
             border-radius: 10px; padding: 9px 9px 9px 16px; text-align: left; }
   .cmdbox code { white-space: nowrap; overflow-x: auto; }
-  .cmdrow { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; }
+  .cmdrows { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+  .cmdrow { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; max-width: 100%; }
   .cmdlabel { width: 76px; text-align: right; font-size: 13px; color: var(--muted); flex: none; }
   @media (max-width: 640px) { .cmdrow { flex-direction: column; gap: 6px; } .cmdlabel { width: auto; text-align: center; } }
   .cmdbox button { font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: var(--accent); background: none;
@@ -82,8 +83,10 @@
   <p class="meta">Version 1.0.0 &middot; 17 MB &middot; macOS 11 or later &middot; Apple silicon (M1 or later)</p>
   <div class="cmd">
     <p class="muted">Or install from Terminal, with no security prompt:</p>
+    <div class="cmdrows">
     <div class="cmdrow"><span class="cmdlabel">Terminal</span><div class="cmdbox"><code>curl -fsSL https://boardreader.sanchitthareja.dev/install.sh | bash</code><button type="button" class="copy">Copy</button></div></div>
     <div class="cmdrow"><span class="cmdlabel">Homebrew</span><div class="cmdbox"><code>brew install sanchit-hub/tap/boardreader</code><button type="button" class="copy">Copy</button></div></div>
+    </div>
   </div>
 </header>
 
