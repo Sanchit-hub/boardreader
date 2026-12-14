@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board Reader for Mac</title>
+<meta name="description" content="Identify a connected microcontroller board, read its chip info and firmware, rebuild the sketch, and write new firmware. Works offline.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --soft: #f5f5f7;
+    --accent: #0071e3; --accent-hover: #0077ed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --line: #424245; --soft: #1d1d1f;
+            --accent: #2997ff; --accent-hover: #47a5ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header { text-align: center; padding: 72px 0 56px; }
+  header img { width: 128px; height: 128px; display: block; margin: 0 auto 18px; }
+  h1 { font-size: 48px; line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 10px; font-weight: 700; }
+  .lede { font-size: 21px; color: var(--muted); max-width: 560px; margin: 0 auto 30px; }
+  .download { display: inline-block; background: var(--accent); color: #fff; font-size: 17px; font-weight: 500;
+              padding: 12px 24px; border-radius: 980px; }
+  .download:hover { background: var(--accent-hover); text-decoration: none; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  section { border-top: 1px solid var(--line); padding: 44px 0; }
+  h2 { font-size: 28px; letter-spacing: -0.01em; margin: 0 0 20px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .features p { color: var(--muted); font-size: 15px; margin: 0; }
+  @media (max-width: 640px) { .features { grid-template-columns: 1fr; } h1 { font-size: 38px; } }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; width: 34%; padding-right: 16px; }
+  td:last-child { color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+
+  ol { padding-left: 22px; margin: 0 0 16px; }
+  ol li { margin-bottom: 8px; }
+  .note { background: var(--soft); border-radius: 12px; padding: 16px 18px; font-size: 15px; }
+  .note p:last-child { margin: 0; }
+  code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; }
+  pre { background: var(--soft); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 8px 0 0; }
+
+  .cmd { margin-top: 30px; }
+  .cmd p { font-size: 14px; margin-bottom: 8px; }
+  .cmdbox { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; background: var(--soft);
+            border-radius: 10px; padding: 9px 9px 9px 16px; text-align: left; }
+  .cmdbox code { white-space: nowrap; overflow-x: auto; }
+  .cmdbox button { font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: var(--accent); background: none;
+                   border: 1px solid var(--line); border-radius: 7px; padding: 4px 10px; cursor: pointer; flex: none; }
+  .cmdbox button:hover { border-color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 50px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <img src="icon.png" alt="">
+  <h1>Board Reader</h1>
+  <p class="lede">Plug in a microcontroller board and see what it is, what's on it, and what the code does. Write new firmware, with a backup taken first.</p>
+  <a class="download" href="BoardReader-1.0.0.dmg">Download for Mac</a>
+  <p class="meta">Version 1.0.0 &middot; 17 MB &middot; macOS 11 or later &middot; Apple silicon (M1 or later)</p>
+  <div class="cmd">
+    <p class="muted">Or install with one command in Terminal:</p>
+    <div class="cmdbox"><code id="cmd">curl -fsSL https://boardreader.sanchitthareja.dev/install.sh | bash</code><button type="button" id="copy">Copy</button></div>
+  </div>
+</header>
+
+<section>
+  <div class="features">
+    <div>
+      <h3>Read</h3>
+      <p>Identifies the board and chip, then saves its firmware, memory, settings and serial output to a folder.</p>
+    </div>
+    <div>
+      <h3>Rebuild the sketch</h3>
+      <p>Works out what the firmware does, running it in a simulator where it can, and writes it back as a readable Arduino sketch. Everything happens on your Mac.</p>
+    </div>
+    <div>
+      <h3>Write</h3>
+      <p>Flashes a .hex, .bin or .uf2 file. The old firmware is backed up first and can be restored in one click.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Supported boards</h2>
+  <table>
+    <tr><td>Arduino</td><td>Uno, Nano, Mega 2560, Pro Mini, Leonardo, Micro, Pro Micro, Nano Every, UNO WiFi Rev2, Zero, MKR, Nano 33, Due, UNO R4, Portenta, GIGA</td></tr>
+    <tr><td>ESP32 &amp; ESP8266</td><td>ESP32, S2, S3, C2, C3, C5, C6, H2, P4 and ESP8266 boards such as NodeMCU and Wemos D1 mini</td></tr>
+    <tr><td>STM32</td><td>Discovery and Nucleo boards, Blue Pill and Black Pill, and any STM32 through ST-Link, DAPLink or J-Link</td></tr>
+    <tr><td>Raspberry Pi Pico</td><td>Pico, Pico W, Pico 2, Pico 2 W and other RP2040 / RP2350 boards</td></tr>
+  </table>
+  <p class="muted" style="margin-top:16px;font-size:15px">The app itself is small. When you first open it, you choose your board families and it downloads only those.</p>
+</section>
+
+<section id="install">
+  <h2>Installing</h2>
+  <h3>With Terminal (quickest)</h3>
+  <p>Open <b>Terminal</b>, paste the command below and press Return. It downloads Board Reader, checks it, puts it in Applications and opens it.</p>
+  <pre><code>curl -fsSL https://boardreader.sanchitthareja.dev/install.sh | bash</code></pre>
+  <p class="muted" style="font-size:15px;margin-top:10px">Run it again any time to update.</p>
+
+  <h3 style="margin-top:28px">With the download</h3>
+  <p>Board Reader is made by an independent developer and isn't registered with Apple, so when you use the download, macOS asks you to confirm it once.</p>
+  <ol>
+    <li>Open the downloaded file and drag <b>Board Reader</b> into <b>Applications</b>.</li>
+    <li>Open Board Reader. When macOS says it can't verify the app, click <b>Done</b>.</li>
+    <li>Open <b>System Settings &rsaquo; Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b> next to the message about Board Reader. Confirm with your password or Touch ID.</li>
+  </ol>
+  <p>After that it opens normally.</p>
+  <div class="note">
+    <p>On macOS 14 or earlier, you can instead Control-click the app in Applications and choose <b>Open</b>.</p>
+    <p>Or run this once in Terminal:</p>
+    <pre><code>xattr -dr com.apple.quarantine "/Applications/Board Reader.app"</code></pre>
+  </div>
+</section>
+
+<section>
+  <h2>Privacy</h2>
+  <p class="muted">Board Reader works offline. The only network access is downloading board support from this site, and every download is checked against a signature before it's installed. Firmware and files from your boards stay on your Mac. Saved Wi-Fi passwords found on a board are never written into rebuilt sketches.</p>
+</section>
+
+<footer>Board Reader 1.0.0</footer>
+
+</main>
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var b = this;
+    navigator.clipboard.writeText(document.getElementById("cmd").textContent).then(function () {
+      b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
+  });
+</script>
+</body>
+</html>

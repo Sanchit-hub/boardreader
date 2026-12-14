@@ -1,0 +1,123 @@
+{
+ "catalog": {
+  "format": 1,
+  "app": {
+   "version": "1.0.0",
+   "download": "BoardReader-1.0.0.dmg"
+  },
+  "packs": [
+   {
+    "id": "arduino-avr",
+    "name": "Arduino AVR",
+    "description": "Classic Arduino boards: simulator-based sketch reconstruction, plus avrdude for the Nano Every.",
+    "boards": [
+     "Uno",
+     "Nano",
+     "Mega 2560",
+     "Pro Mini",
+     "Leonardo",
+     "Micro",
+     "Pro Micro",
+     "Y\u00fan",
+     "Esplora",
+     "Nano Every",
+     "UNO WiFi Rev2"
+    ],
+    "version": "1.0.0",
+    "builds": {
+     "macos-arm64-py314": {
+      "url": "packs/arduino-avr-1.0.0-macos-arm64-py314.zip",
+      "size": 1151806,
+      "sha256": "628ddb0a2a998bf9ce57ebfd03608cc85288e1a43976fcd6cfbae0c19e9678f1"
+     }
+    }
+   },
+   {
+    "id": "stm32",
+    "name": "STM32 & ARM debug probes",
+    "description": "Any Cortex-M chip through ST-Link / DAPLink / J-Link, STM32 serial bootloader (Blue Pill), and the STM32 simulator for sketch reconstruction.",
+    "boards": [
+     "STM32 Discovery / Nucleo",
+     "Blue Pill / Black Pill",
+     "any STM32",
+     "nRF52 via SWD"
+    ],
+    "version": "1.0.0",
+    "builds": {
+     "macos-arm64-py314": {
+      "url": "packs/stm32-1.0.0-macos-arm64-py314.zip",
+      "size": 34339158,
+      "sha256": "689b28d4b00cd328e5e284048d9d4a3aab0ee9166772ff14029a158ace19d545"
+     }
+    }
+   },
+   {
+    "id": "esp",
+    "name": "ESP32 & ESP8266",
+    "description": "Every Espressif chip: ESP32, S2, S3, C2, C3, C5, C6, C61, H2, P4 and ESP8266.",
+    "boards": [
+     "ESP32 DevKit",
+     "ESP32-S3 / C3 / C6 \u2026",
+     "NodeMCU",
+     "Wemos D1 mini",
+     "Arduino Nano ESP32"
+    ],
+    "version": "1.0.0",
+    "builds": {
+     "macos-arm64-py314": {
+      "url": "packs/esp-1.0.0-macos-arm64-py314.zip",
+      "size": 6944944,
+      "sha256": "68052e8ca63f6512b108739c739f344894dff79f19eea9ae9b4b56e2e89ab84e"
+     }
+    }
+   },
+   {
+    "id": "rp2",
+    "name": "Raspberry Pi Pico family",
+    "description": "RP2040 and RP2350 boards in BOOTSEL mode (PICOBOOT) or as UF2 drives.",
+    "boards": [
+     "Pico",
+     "Pico W",
+     "Pico 2",
+     "Pico 2 W",
+     "Nano RP2040 Connect",
+     "XIAO RP2040",
+     "Feather RP2040"
+    ],
+    "version": "1.0.0",
+    "builds": {
+     "macos-arm64-py314": {
+      "url": "packs/rp2-1.0.0-macos-arm64-py314.zip",
+      "size": 1364070,
+      "sha256": "c03952f695e2ddcd0b518e1fb5dc0b9b444c75a64cf4b63f354b837fe4321551"
+     }
+    }
+   },
+   {
+    "id": "arduino-arm",
+    "name": "Arduino ARM boards",
+    "description": "SAM-BA and DFU bootloaders: SAMD21/SAMD51, Due, Nano 33, UNO R4, Portenta, GIGA, and STM32 DFU.",
+    "boards": [
+     "Zero",
+     "MKR family",
+     "Nano 33 IoT",
+     "Nano 33 BLE",
+     "Due",
+     "UNO R4 Minima / WiFi",
+     "Portenta H7",
+     "GIGA R1",
+     "Adafruit/Seeed SAMD"
+    ],
+    "version": "1.0.0",
+    "builds": {
+     "macos-arm64-py314": {
+      "url": "packs/arduino-arm-1.0.0-macos-arm64-py314.zip",
+      "size": 1364064,
+      "sha256": "4e367cad3cf651364a12cdfdfb27120f7760ff602b15cf5a85f2ff2ed6aea3f4"
+     }
+    }
+   }
+  ]
+ },
+ "signature": "5f6c32f487a2fbd33da28d76cb42e3a8c2b7992b6fd8d904c6fdaa26efbdcf564315d80f3c98b6c7f1318b4a5585e7aed0b923801ddb12882657f13467b7eb09"
+}
